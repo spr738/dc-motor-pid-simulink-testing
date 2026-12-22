@@ -30,8 +30,8 @@ end
 function out=runCase(model,target,final,release,load)
 in=Simulink.SimulationInput(model);
 in=in.setBlockParameter([model '/ReferenceRise'],'After',num2str(target));
-in=in.setBlockParameter([model '/ReferenceFall'],'Time',num2str(release), ...
-    'After',num2str(final-target));
+in=in.setBlockParameter([model '/ReferenceFall'],'Time',num2str(release));
+in=in.setBlockParameter([model '/ReferenceFall'],'After',num2str(final-target));
 in=in.setBlockParameter([model '/LoadTorque'],'After',num2str(load));
 out=sim(in);
 end
