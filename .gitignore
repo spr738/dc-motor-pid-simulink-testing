@@ -1,0 +1,5 @@
+build/
+*.asv
+*.slxc
+slprj/
+__pycache__/
